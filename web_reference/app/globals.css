@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/*
+ * デザインの基本ルール（Figma「本棚アプリUI」と design/figma_ui.md 2章）
+ *
+ * @theme に書いた値は Tailwind のクラスとして使える。
+ *   --color-ink      → text-ink / bg-ink / border-ink
+ *   --radius-card    → rounded-card
+ *   --shadow-card    → shadow-card
+ *   --font-serif     → font-serif
+ */
+@theme {
+  /* 色 */
+  --color-surface: #faf9f7;          /* 画面の背景 */
+  --color-card: #ffffff;             /* カードの背景 */
+  --color-container: #f4f3f1;        /* 区切りの面・入力欄・セグメントの土台 */
+  --color-ink: #1a222b;              /* 見出し・主ボタン */
+  --color-text: #44474b;             /* 本文 */
+  --color-muted: #636a76;            /* 著者名・ISBN などの補助の文字（4.5:1 以上） */
+  --color-border: #e3e2e0;           /* 区切り線 */
+  --color-terracotta: #9a4611;       /* 抜け巻・未所有・次に買う巻・重要な操作 */
+  --color-terracotta-soft: #fbf1ea;  /* 抜け巻のお知らせの背景 */
+  --color-terracotta-badge: #fae4d8; /* 未所有バッジの背景 */
+  --color-sage: #3d6856;             /* 読了 */
+  --color-sage-soft: #eef5f1;        /* 読了バッジの背景 */
+  --color-slate: #eaeff2;            /* 電子書籍バッジの背景 */
+  --color-slate-border: #bac7d1;     /* 電子書籍バッジの線 */
+
+  /* 文字（layout.tsx で読み込んだフォントを使う） */
+  --font-sans: var(--font-noto-sans-jp), "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-serif: var(--font-noto-serif-jp), "Hiragino Mincho ProN", serif;
+
+  /* 角丸 */
+  --radius-cover: 2px;   /* 書影 */
+  --radius-control: 4px; /* ボタン・入力欄 */
+  --radius-card: 8px;    /* カード・コンテナ */
+
+  /* 影 */
+  --shadow-card: 0 1px 3px rgba(26, 34, 43, 0.04);
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
