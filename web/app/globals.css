@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* 色 */
+  --color-surface: #faf9f7;
+  --color-card: #ffffff;
+  --color-container: #f4f3f1;
+  --color-ink: #1a222b;
+  --color-muted: #636a76;
+  --color-line: #e5e3df;
+  --color-accent: #9A4611;
+  --color-accent-soft: #fbf1ea;
+  --color-sage: #3d6856;
+  --color-sage-soft: #eef5f1;
+  --color-ebook: #eaeff2;
+  --color-ebook-line: #bac7d1;
+
+  /* 文字の大きさと行の高さ（1rem = 16px） */
+  --text-logo: 2rem;
+  --text-logo--line-height: 2.5rem;
+  --text-title: 1.5rem;
+  --text-title--line-height: 2rem;
+  --text-heading: 1.125rem;
+  --text-heading--line-height: 1.75rem;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.375rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.125rem;
+
+  /* 角丸 */
+  --radius-cover: 4px;
+  --radius-input: 12px;
+  --radius-card: 16px;
+
+  /* 影 */
+  --shadow-card: 0 1px 2px rgba(26, 34, 43, 0.04);
 }
 
+/* フォント */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;
+  --font-serif: var(--font-noto-serif-jp), "Hiragino Mincho ProN", serif;
 }
