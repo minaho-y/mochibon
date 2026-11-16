@@ -2,20 +2,21 @@
 
 - 作成日：2026年11月13日
 - 状態：**確定**（11月13日。8章の回答を反映し、決定事項は docs/decisions.md の D-017〜D-023 に記録した）
+- 更新：11月15日（段階0が完了。段階0に GitHub と GRANT を追加し、D-024・D-025 に記録した）
 - もとにしたもの：新しいUIデザイン画像（design/new_ui.png、10画面）、docs/bookshelf_requirements.md、docs/decisions.md、docs/db_design.md、db/schema.sql、design/prompts/design_prompt_new_direction.md、web_reference/
 - 進め方：これまでどおり D-014（コードは Minaho さんが手入力。Claude は段階ごとに手順・コード・解説を示し、入力後のコードを読んで確認する）
 
 ---
 
-## 1. 現状（11月13日）
+## 1. 現状（11月15日）
 
 | 場所 | 状態 |
 |---|---|
-| `Bookshelf/`（D-016 の `mochibon` への名前変更はまだ） | docs・db・design・web_reference の4つ |
-| `web/`（アプリ本体） | **まだ無い** |
-| Supabase | **まだ無い**（プロジェクト作成・schema.sql の実行は未実施） |
+| `mochibon/`（11月14日に名前を変更） | docs・db・design・web_reference・web の5つ。Git で記録し、GitHub の Private リポジトリに送っている（D-024） |
+| `web/`（アプリ本体） | create-next-app のひな形と Supabase のライブラリ。画面はまだ作っていない |
+| Supabase | プロジェクト作成済み。schema.sql（GRANT を含む）の実行、ログインの設定、`.env.local` も済み |
 | `web_reference/`（見本・編集しない） | ひな形のみ。動く部分：ログインの振り分け（proxy.ts）、Supabase の接続（lib/supabase）、メールのリンクの受け口（auth/callback）。画面はすべて「準備中」の仮表示。NDL の窓口は 501 を返すだけ |
-| `db/schema.sql` | 完成・検証済み（4テーブル、2ビュー、RLS、退会用の関数） |
+| `db/schema.sql` | 完成・検証済み（4テーブル、2ビュー、RLS、退会用の関数、GRANT） |
 
 web_reference のうち、**接続・振り分け・callback はそのまま使える**。見た目の部分（globals.css・AppHeader・BottomNav など）は新デザインで作り直すので、答え合わせには使わず、段階ごとに新しいコードを示す。
 
@@ -203,17 +204,18 @@ web/
 
 1つの段階が終わるごとに、動作を確認してから次へ進む。各段階で「何を入力するか」「なぜそう書くか」「確認方法」を示す。
 
-### 段階0 準備（コードを書く前）
+### 段階0 準備（コードを書く前）… 11月15日に完了
 
 | 内容 | 確認方法 |
 |---|---|
 | フォルダ名を `Bookshelf` → `mochibon` に変える（D-016。変えたあとはこのセッションへのフォルダの接続をし直す） | Finder で確認 |
-| Git を始める（変更を記録し、失敗したら戻せるようにする） | `git status` |
-| `web/` を作る（setup.md 2章） | http://localhost:3000 に Next.js の最初の画面 |
-| Supabase のプロジェクト作成、schema.sql の実行（退会用の関数も含む）、ログイン設定、`.env.local`（setup.md 3〜6章） | Table Editor に4つのテーブル、Database → Functions に `delete_own_account` |
+| Git を始める（変更を記録し、失敗したら戻せるようにする。setup.md 2章） | `git status` |
+| `web/` を作る（setup.md 3章） | http://localhost:3000 に Next.js の最初の画面 |
+| Supabase のプロジェクト作成、schema.sql の実行（退会用の関数と GRANT も含む。D-025）、ログイン設定、`.env.local`（setup.md 4〜8章） | Table Editor に4つのテーブル、Database → Functions に `delete_own_account`、許可の確認の SQL で `authenticated` が6行、`curl` で `"mailer_autoconfirm":false` |
 | 最初のコミット | `git log` に1件、`.env.local` が `git status` に出ない |
+| GitHub の Private リポジトリにつないで送る（D-024。setup.md 9章） | GitHub のページに Private と表示され、コミットが見える。`node_modules` と `.env.local` が無い |
 
-学べること：Git の基本、環境変数と公開してよい鍵・いけない鍵の違い、security definer の関数
+学べること：Git の基本（status・diff・add・commit・push）、リモート、環境変数と公開してよい鍵・いけない鍵の違い、GRANT と RLS の違い、security definer の関数
 
 ### 段階1 デザインの土台と共通部品
 
@@ -299,6 +301,8 @@ decisions.md に記録済み（11月13日）。
 | D-021 | 画面の追加（4章の「新規」） |
 | D-022 | 退会は DB の関数 `delete_own_account()` で行う |
 | D-023（仮決め） | 8章の 2・5・6・8・9・10 を推奨案で進める |
+| D-024 | GitHub の Private リポジトリで管理する（11月15日） |
+| D-025 | テーブル・ビューごとに GRANT を書く（Supabase の仕様変更への対応。11月15日） |
 
 figma_ui.md と Figma は以前のデザインの記録として残す。file_structure.md に無い画面・部品は、この計画の5章を正とする。
 

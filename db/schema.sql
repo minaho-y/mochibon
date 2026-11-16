@@ -11,6 +11,7 @@
 --   4. ビュー（series_progress / shelf_items）
 --   5. 行レベルセキュリティ（RLS）
 --   6. 退会（delete_own_account）
+--   7. Data API への公開（GRANT）
 -- =====================================================================
 
 
@@ -396,3 +397,35 @@ $$;
 -- 実行できるのはログイン中のユーザーだけにする
 revoke execute on function public.delete_own_account() from public, anon;
 grant execute on function public.delete_own_account() to authenticated;
+
+
+-- =====================================================================
+-- 7. Data API への公開（GRANT）（11月15日に追加。D-025）
+--   2026年5月30日以降に作った Supabase のプロジェクトでは、SQL で作った
+--   テーブル・ビューは、アプリ（Data API）から自動では使えない。
+--   アプリから使ってよい操作を GRANT で明示する。
+--   ・GRANT は「そのテーブルを操作してよいか」、RLS（5章）は「どの行を
+--     操作してよいか」を決める。両方がそろって、はじめてアプリから使える。
+--   ・anon（ログインしていない人）には何も許可しない。
+--   ・profiles は RLS の方針と同じく、見る・変えるだけ（作成はトリガー、
+--     削除は退会の関数が行う）。
+--   ・ビューは読むだけ。security_invoker なので、元のテーブルの GRANT と RLS
+--     もあわせて使われる。
+--   ・プロジェクト作成時に「Automatically expose new tables」をオンにした場合は
+--     anon にも許可が付くが、RLS のポリシーが authenticated だけなので
+--     ログインしていない人には何も見えない。
+-- =====================================================================
+
+grant select, update                 on public.profiles       to authenticated;
+grant select, insert, update, delete on public.series         to authenticated;
+grant select, insert, update, delete on public.volumes        to authenticated;
+grant select, insert, update, delete on public.volume_formats to authenticated;
+grant select on public.series_progress to authenticated;
+grant select on public.shelf_items     to authenticated;
+
+-- 確認用：付いている許可の一覧（SQL Editor で実行する）
+--   select table_name, grantee, string_agg(privilege_type, ', ' order by privilege_type) as privileges
+--   from information_schema.role_table_grants
+--   where table_schema = 'public' and grantee in ('anon', 'authenticated')
+--   group by table_name, grantee
+--   order by table_name, grantee;

@@ -16,7 +16,7 @@ mochibon/
 │   ├── db_design.md              DB設計（ER図・テーブル定義）
 │   ├── file_structure.md         アプリのファイル構成
 │   ├── redesign_plan.md          新しいデザインでの実装計画（画面・部品・実装の段階）
-│   └── setup.md                  開発環境の準備（Node.js・Supabase）
+│   └── setup.md                  開発環境の準備（Node.js・Git・GitHub・Supabase）
 ├── db/
 │   └── schema.sql                DBのSQL（Supabase / PostgreSQL 用）
 ├── design/
@@ -36,6 +36,7 @@ mochibon/
 
 | 資料 | 場所 |
 |---|---|
+| コードと資料の記録 | GitHub「minaho-y/mochibon」（Private。D-024）。コミットしたら `git push` で送る |
 | 画面デザイン（決定版） | Figma「Mochibon UI」 https://www.figma.com/design/N35nrLxW8PfMLLOiBZBtPq/ のページ「10 決定版：デザインの基本」（色・文字の変数とスタイル、部品のコンポーネント）・「11 決定版：画面（モバイル）」（18画面）・「12 決定版：状態バリエーション」（11画面）・「13 決定版：PC」（2画面）。11月13日に作成 |
 | 以前の画面デザイン（D-017 で変更。記録として残す） | 同じFigmaファイルの「（旧）」が付いたページ（01 画面・02 状態バリエーション・03 デザイン仕様書・99 変更前） |
 | ワイヤーフレーム（参考） | claude.ai のアーティファクト「本棚アプリ ワイヤーフレーム」 |
@@ -56,5 +57,5 @@ mochibon/
 | 2 | 書籍情報APIの調査 | 完了 |
 | 3 | DB設計 | 完了 |
 | 4 | 画面設計 | 完了（11月13日に新しいデザインへ変更。D-017） |
-| 5 | 開発環境の準備 | web_reference のひな形は完成。web/ と Supabase の準備は実装の段階0 |
-| 6 | 実装（redesign_plan.md 6章の段階0〜10） | 段階0から |
+| 5 | 開発環境の準備 | 完了（11月15日。web/ の作成、Supabase、Git・GitHub） |
+| 6 | 実装（redesign_plan.md 6章の段階0〜10） | 段階0 完了（11月15日）。次は段階1 |
