@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ja"
       className={`${notoSansJP.variable} ${notoSerifJp.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-surface font-sans text-body text-link">
+      <body className="min-h-full bg-surface font-sans text-body text-ink">
         {children}
       </body>
     </html>

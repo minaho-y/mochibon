@@ -1,4 +1,6 @@
+import { Button } from "@/components/ui/Button";
 import type { Metadata } from "next";
+import { Trash2 } from "lucide-react";
 
 export const metadata: Metadata = {
     title: "部品の見本",
@@ -55,6 +57,19 @@ export default function DevUiPage() {
                     <div className="h-24 w-16 rounded-cover bg-container" />
                     <div className="h-12 w-32 rounded-input border border-line bg-card" />
                     <div className="h-24 w-40 rounded-card bg-card shadow-card" />
+                </div>
+            </section>
+
+            <section className="mt-8">
+                <h2 className="font-serif text-heading">ボタン</h2>
+                <div className="mt-3 flex flex-col gap-3">
+                    <Button>ログイン</Button>
+                    <Button variant="secondary">新規登録</Button>
+                    <Button variant="danger">
+                        <Trash2 aria-hidden="true" className="size-5" />
+                        削除する
+                    </Button>
+                    <Button disabled>押せないボタン</Button>
                 </div>
             </section>
         </main>
