@@ -1,14 +1,16 @@
 import { useId, type ComponentProps, type ReactNode } from "react";
 
-type TextFieldProps = ComponentProps<"input"> & {
+export type TextFieldProps = ComponentProps<"input"> & {
   label: string;
   icon?: ReactNode;
+  action?: ReactNode;
   error?: string;
 };
 
 export function TextField({
   label,
   icon,
+  action,
   error,
   id,
   className = "",
@@ -40,6 +42,7 @@ export function TextField({
           className="h-full min-w-0 flex-1 bg-transparent text-body-lg outline-none placeholder:text-muted"
           {...props}
         />
+        {action}
       </div>
 
       {error && (

@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/Button";
 import type { Metadata } from "next";
 import { Mail, Trash2 } from "lucide-react";
 import { TextField } from "@/components/ui/TextField";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 export const metadata: Metadata = {
   title: "部品の見本",
@@ -86,6 +87,11 @@ export default function DevUiPage() {
             type="email"
             placeholder="example@example.com"
             icon={<Mail className="size-5" />}
+          />
+          <PasswordInput
+            label="パスワード"
+            placeholder="8文字以上・英字と数字を含む"
+            autoComplete="new-password"
           />
           <TextField
             label="書名"
