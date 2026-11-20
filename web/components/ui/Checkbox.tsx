@@ -10,7 +10,7 @@ export function Checkbox({ label, className = "", ...props }: CheckboxProps) {
     <label
       className={`flex min-h-11 cursor-pointer items-center gap-3 text-body ${className}`}
     >
-      {/* 箱とチェックの印を重ねる} */}
+      {/* 箱とチェックの印を重ねる */}
       <span className="relative flex size-5 shrink-0">
         <input
           type="checkbox"
