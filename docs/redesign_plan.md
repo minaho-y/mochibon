@@ -2,7 +2,7 @@
 
 - 作成日：2026年11月13日
 - 状態：**確定**（11月13日。8章の回答を反映し、決定事項は docs/decisions.md の D-017〜D-023 に記録した）
-- 更新：11月15日（段階0が完了。段階0に GitHub と GRANT を追加し、D-024・D-025 に記録した）
+- 更新：11月15日（段階0が完了。段階0に GitHub と GRANT を追加し、D-024・D-025 に記録した）、11月19日（部品は使う段階で作ることにし、段階1・3・4・5の内容を変えた。D-026）
 - もとにしたもの：新しいUIデザイン画像（design/new_ui.png、10画面）、docs/bookshelf_requirements.md、docs/decisions.md、docs/db_design.md、db/schema.sql、design/prompts/design_prompt_new_direction.md、web_reference/
 - 進め方：これまでどおり D-014（コードは Minaho さんが手入力。Claude は段階ごとに手順・コード・解説を示し、入力後のコードを読んで確認する）
 
@@ -217,11 +217,11 @@ web/
 
 学べること：Git の基本（status・diff・add・commit・push）、リモート、環境変数と公開してよい鍵・いけない鍵の違い、GRANT と RLS の違い、security definer の関数
 
-### 段階1 デザインの土台と共通部品
+### 段階1 デザインの土台と、ログインの画面で使う部品
 
 - globals.css（3章の値）、layout.tsx（フォント・タイトル「Mochibon」）、lucide-react を入れる、イラストを `public/illustrations/` に置く
-- Button・TextField・PasswordInput・Checkbox・Badge・Segment・Dialog・Skeleton・EmptyState・ErrorMessage
-- AppHeader・BottomNav・SideNav・NdlCredit・AuthShell
+- Button・TextField・PasswordInput・Checkbox・ErrorMessage・AuthShell（Button・TextField・PasswordInput は11月19日までに完成）
+- ほかの部品は、使う段階で作る（D-026。段階3・4・5の「この段階で作る部品」）
 - 確認方法：開発中だけの部品の見本ページ（`/dev/ui`、段階10で消す）で、スマホ幅とPC幅の見た目、キーボードでの移動、フォーカスの枠を確認
 
 学べること：Tailwind の @theme、props と型、`children`、部品を分ける考え方、アクセシビリティ（label・aria・フォーカス）、next/image
@@ -237,12 +237,14 @@ web/
 ### 段階3 設定
 
 - メールアドレスの表示、パスワードの変更、規約・ポリシーへのリンク、バージョン、ログアウト、退会（`supabase.rpc('delete_own_account')` のあとログアウト）
+- この段階で作る部品：AppHeader・IconButton・BottomNav・SideNav・NdlCredit（ログイン後の画面の枠）、Dialog（退会の確認）
 - 確認方法：パスワード変更後に新しいパスワードでログインできる。退会すると Supabase の Authentication とテーブルからデータが消える（実際の Supabase で関数が動くことをここで確認する）
 
 ### 段階4 本の手動登録（共通フォーム）
 
 - `/add`（4つの方法。この段階では手動入力だけ動かす）と `/add/new`
 - BookForm・FormatCard・SeriesPicker、登録の Server Action（シリーズ → 巻 → 形態の順に作る）
+- この段階で作る部品：Segment（読書状況）・Stepper（冊数）
 - 重複の確認：同じ ISBN は登録せず案内する。ISBN が無いときは書名・巻数・出版社が同じ巻があれば知らせる
 - 確認方法：単独の本・シリーズの本・紙と電子の両方を登録し、Table Editor で行ができている。同じ ISBN は登録できず案内が出る
 
@@ -251,6 +253,7 @@ web/
 ### 段階5 本棚（ホーム）
 
 - 数字3つ、最近追加した本、本棚一覧（`shelf_items` ビュー）、空・読み込み中・失敗の表示
+- この段階で作る部品：Badge・Skeleton・EmptyState
 - 確認方法：段階4で登録した本が正しくまとまって並ぶ。0冊のアカウントで空の表示が出る
 
 学べること：ビューからの読み出し、`<Suspense>` と読み込み中の表示、一覧の描画（map と key）
@@ -303,6 +306,7 @@ decisions.md に記録済み（11月13日）。
 | D-023（仮決め） | 8章の 2・5・6・8・9・10 を推奨案で進める |
 | D-024 | GitHub の Private リポジトリで管理する（11月15日） |
 | D-025 | テーブル・ビューごとに GRANT を書く（Supabase の仕様変更への対応。11月15日） |
+| D-026 | 部品は使う段階で作る（段階1はログインの画面で使う部品まで。11月19日） |
 
 figma_ui.md と Figma は以前のデザインの記録として残す。file_structure.md に無い画面・部品は、この計画の5章を正とする。
 

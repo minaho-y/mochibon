@@ -1,8 +1,9 @@
 import { Button } from "@/components/ui/Button";
 import type { Metadata } from "next";
-import { Mail, Trash2 } from "lucide-react";
+import { CheckLine, Mail, Trash2 } from "lucide-react";
 import { TextField } from "@/components/ui/TextField";
 import { PasswordInput } from "@/components/ui/PasswordInput";
+import { Checkbox } from "@/components/ui/Checkbox";
 
 export const metadata: Metadata = {
   title: "部品の見本",
@@ -98,6 +99,13 @@ export default function DevUiPage() {
             placeholder="例：葬送のフリーレン"
             error="書名を入力してください"
           />
+        </div>
+      </section>
+      <section className="mt-8">
+        <h2 className="font-serif text-heading">チェックボックス</h2>
+        <div className="mt-3">
+          <Checkbox label="利用規約とプライバシーポリシーに同意します" />
+          <Checkbox label="最初からチェックが入っている見本" defaultChecked />
         </div>
       </section>
     </main>
