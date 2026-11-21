@@ -2,18 +2,18 @@
 
 - 作成日：2026年11月13日
 - 状態：**確定**（11月13日。8章の回答を反映し、決定事項は docs/decisions.md の D-017〜D-023 に記録した）
-- 更新：11月15日（段階0が完了。段階0に GitHub と GRANT を追加し、D-024・D-025 に記録した）、11月19日（部品は使う段階で作ることにし、段階1・3・4・5の内容を変えた。D-026）
+- 更新：11月15日（段階0が完了。段階0に GitHub と GRANT を追加し、D-024・D-025 に記録した）、11月19日（部品は使う段階で作ることにし、段階1・3・4・5の内容を変えた。D-026）、11月21日（段階1が完了。Figma の決定版に合わせて、ログイン画面の中身と段階1の部品を直した）
 - もとにしたもの：新しいUIデザイン画像（design/new_ui.png、10画面）、docs/bookshelf_requirements.md、docs/decisions.md、docs/db_design.md、db/schema.sql、design/prompts/design_prompt_new_direction.md、web_reference/
 - 進め方：これまでどおり D-014（コードは Minaho さんが手入力。Claude は段階ごとに手順・コード・解説を示し、入力後のコードを読んで確認する）
 
 ---
 
-## 1. 現状（11月15日）
+## 1. 現状（11月21日）
 
 | 場所 | 状態 |
 |---|---|
 | `mochibon/`（11月14日に名前を変更） | docs・db・design・web_reference・web の5つ。Git で記録し、GitHub の Private リポジトリに送っている（D-024） |
-| `web/`（アプリ本体） | create-next-app のひな形と Supabase のライブラリ。画面はまだ作っていない |
+| `web/`（アプリ本体） | create-next-app のひな形と Supabase のライブラリ、デザインの土台と、ログインの画面で使う部品（段階1）。画面はまだ作っていない |
 | Supabase | プロジェクト作成済み。schema.sql（GRANT を含む）の実行、ログインの設定、`.env.local` も済み |
 | `web_reference/`（見本・編集しない） | ひな形のみ。動く部分：ログインの振り分け（proxy.ts）、Supabase の接続（lib/supabase）、メールのリンクの受け口（auth/callback）。画面はすべて「準備中」の仮表示。NDL の窓口は 501 を返すだけ |
 | `db/schema.sql` | 完成・検証済み（4テーブル、2ビュー、RLS、退会用の関数、GRANT） |
@@ -44,7 +44,7 @@ web_reference のうち、**接続・振り分け・callback はそのまま使�
 | 14 | 書籍の編集の形態が「紙／電子」の二択 | 1つの巻を紙と電子の両方で持てる | 「紙」「電子」をそれぞれオン・オフできる形にし、オンにした形態ごとに冊数・購入日などの欄を出す |
 | 15 | 「本を追加」に戻る矢印 | タブで開く画面 | 戻る矢印は置かない |
 | 16 | 画面によってタブバーがあったり無かったり | ログイン後はいつでも3か所に移動できる | ログイン後の画面すべてに置く |
-| 17 | ログイン画面の「本のある毎日を、もっと近くに。」 | キャッチコピーは未決定だった | **採用**（D-020）。ウェルカム画面とログイン画面に置く |
+| 17 | ログイン画面の「本のある毎日を、もっと近くに。」 | キャッチコピーは未決定だった | **採用**（D-020）。ウェルカム画面に置く（Figma の決定版では、ログイン画面はヘッダーと入力欄だけにした） |
 | 18 | 出典が「国立国会図書館サーチを使用しています」 | 「書誌情報：国立国会図書館サーチ」 | 仕様書の文言にする |
 
 ---
@@ -125,7 +125,7 @@ web_reference のうち、**接続・振り分け・callback はそのまま使�
 ### 各画面の中身（要点）
 
 - **ウェルカム**：ロゴ（Mochibon／もちぼん）、猫のイラスト、「本のある毎日を、もっと近くに。」、「ログイン」（主ボタン）、「新規登録」（枠線のボタン）
-- **ログイン**：ロゴとキャッチコピー、メール・パスワード、「パスワードをお忘れですか？」、新規登録への導線。メール確認が済んでいないときは、その旨と `/verify` への導線
+- **ログイン**：「戻る」の形のヘッダー（ログイン）、説明文、メール・パスワード、「パスワードをお忘れですか？」、新規登録への導線。メール確認が済んでいないときは、その旨と `/verify` への導線
 - **新規登録**：メール・パスワード（8文字以上・英字と数字を含む）・確認用、規約とポリシーへの同意（チェックしないとボタンが押せない）
 - **メール確認**：送った先のメールアドレス、「メールが届かない場合」の再送ボタン（連続で押せないよう待ち時間あり）
 - **本棚**：数字3つ（登録シリーズ・所有している本・未所有巻があるシリーズ）→ 最近追加した本（表紙の横並び）→ 本棚一覧（登録が新しい順）。シリーズの行は表紙・シリーズ名・「所有 3／15巻」、単独の本の行は表紙・書名・著者・形態・読書状況
@@ -171,7 +171,7 @@ web/
 ├── components/
 │   ├── ui/      Button・IconButton★・TextField・PasswordInput・Checkbox★・Segment
 │   │            Stepper・Badge・Dialog・EmptyState・Skeleton・ErrorMessage★
-│   ├── layout/  AppHeader・BottomNav・SideNav★・NdlCredit・AuthShell★（ロゴとイラストの枠）
+│   ├── layout/  AppHeader・BottomNav・SideNav★・NdlCredit・Logo★（2か所で使うようになったら部品にする）
 │   ├── auth/★   LoginForm・SignupForm・ForgotPasswordForm・NewPasswordForm・ResendButton
 │   ├── shelf/   BookCover・FormatBadge・ReadingStatusBadge・ShelfStats・RecentBooks★
 │   │            SeriesRow・StandaloneRow・SeriesSummary★・VolumeFilter★・VolumeList
@@ -217,10 +217,10 @@ web/
 
 学べること：Git の基本（status・diff・add・commit・push）、リモート、環境変数と公開してよい鍵・いけない鍵の違い、GRANT と RLS の違い、security definer の関数
 
-### 段階1 デザインの土台と、ログインの画面で使う部品
+### 段階1 デザインの土台と、ログインの画面で使う部品 … 11月21日に完了
 
 - globals.css（3章の値）、layout.tsx（フォント・タイトル「Mochibon」）、lucide-react を入れる、イラストを `public/illustrations/` に置く
-- Button・TextField・PasswordInput・Checkbox・ErrorMessage・AuthShell（Button・TextField・PasswordInput は11月19日までに完成）
+- Button・TextField・PasswordInput・Checkbox・ErrorMessage・AppHeader（Figma の決定版に合わせて、AuthShell の代わりに AppHeader を段階3から前倒しした。D-026）
 - ほかの部品は、使う段階で作る（D-026。段階3・4・5の「この段階で作る部品」）
 - 確認方法：開発中だけの部品の見本ページ（`/dev/ui`、段階10で消す）で、スマホ幅とPC幅の見た目、キーボードでの移動、フォーカスの枠を確認
 
@@ -237,7 +237,7 @@ web/
 ### 段階3 設定
 
 - メールアドレスの表示、パスワードの変更、規約・ポリシーへのリンク、バージョン、ログアウト、退会（`supabase.rpc('delete_own_account')` のあとログアウト）
-- この段階で作る部品：AppHeader・IconButton・BottomNav・SideNav・NdlCredit（ログイン後の画面の枠）、Dialog（退会の確認）
+- この段階で作る部品：IconButton・BottomNav・SideNav・NdlCredit（ログイン後の画面の枠。AppHeader は段階1で作成済み）、Dialog（退会の確認）
 - 確認方法：パスワード変更後に新しいパスワードでログインできる。退会すると Supabase の Authentication とテーブルからデータが消える（実際の Supabase で関数が動くことをここで確認する）
 
 ### 段階4 本の手動登録（共通フォーム）

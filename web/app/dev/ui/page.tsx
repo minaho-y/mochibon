@@ -5,6 +5,7 @@ import { TextField } from "@/components/ui/TextField";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { ErrorMessage } from "@/components/ui/ErrorMessage";
+import { AppHeader } from "@/components/layout/AppHeader";
 
 export const metadata: Metadata = {
   title: "部品の見本",
@@ -114,6 +115,15 @@ export default function DevUiPage() {
         <ErrorMessage className="mt-3">
           メールアドレスかパスワードが違います
         </ErrorMessage>
+      </section>
+      <section className="mt-8">
+        <h2 className="font-serif text-heading">ヘッダー</h2>
+        <div className="mt-3 rounded-card border border-line">
+          <AppHeader title="Mochibon" />
+        </div>
+        <div className="mt-3 rounded-card border border-line">
+          <AppHeader title="ログイン" backHref="/dev/ui" />
+        </div>
       </section>
     </main>
   );
