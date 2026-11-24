@@ -18,6 +18,11 @@ const variantClassNames: Record<ButtonVariant, string> = {
   danger: "border border-accent bg-card text-accent hover:bg-accent-soft",
 };
 
+// 種類に合わせたボタンの見た目（リンクをボタンの形にするときにも使う）
+export function buttonClassName(variant: ButtonVariant = "primary") {
+  return `${baseClassName} ${variantClassNames[variant]}`;
+}
+
 type ButtonProps = ComponentProps<"button"> & {
   variant?: ButtonVariant;
 };
@@ -31,7 +36,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`${baseClassName} ${variantClassNames[variant]} ${className}`}
+      className={`${buttonClassName(variant)} ${className}`}
       {...props}
     />
   );
