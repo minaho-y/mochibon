@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { buttonClassName } from "@/components/ui/Button";
 
-export default function WelcomPage() {
+export default function WelcomePage() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-160 flex-col items-center gap-4 px-8 pt-24 pb-12">
       <div className="flex flex-col items-center gap-2">
