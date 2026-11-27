@@ -3,20 +3,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import { supabaseKey, supabaseUrl } from "./env";
 
 // ログインしていなくても開ける画面
-const PUBLIC_PATHS = [
-  "/welcome",
-  "/login",
-  "/signup",
-  "/verify",
-  "/forgot-password",
-  "/terms",
-  "/privacy",
-  "/auth",
-  "/dev",
-];
+const PUBLIC_PATHS = ["/welcome", "/login", "/signup", "/terms", "/privacy", "/dev"];
 
 // ログイン済みなら開く必要がない（本棚へ移す）
-const GUEST_ONLY_PATHS = ["/welcome", "/login", "/signup", "/verify", "/forgot-password"];
+const GUEST_ONLY_PATHS = ["/welcome", "/login", "/signup"];
 
 // path が list のどれかと同じか，その下の画面かどうか
 function matchesAny(path: string, list: string[]) {

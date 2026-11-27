@@ -1,7 +1,7 @@
 # 開発環境の準備（Minahoさんが行う手順）
 
 - 作成日：2026年11月4日
-- 更新日：2026年11月15日（実際に段階0を行った結果を反映。Git・GitHub、Supabase の仕様変更への対応（GRANT）、確認方法、つまずいた点を追加）
+- 更新日：2026年11月15日（実際に段階0を行った結果を反映。Git・GitHub、Supabase の仕様変更への対応（GRANT）、確認方法、つまずいた点を追加）、11月27日（メールアドレスの確認をやめた。D-029）
 - 対象：`web/`（Next.js のアプリ）を自分のMacで動かし、Supabase につなぎ、GitHub に記録を送るまで（redesign_plan.md 6章の段階0）
 
 Supabase・GitHub のアカウント作成やパスワード・キーの扱いは、本人が行う必要がある。管理画面のメニュー名は変わることがあるので、見つからないときは近い名前を探す。
@@ -133,8 +133,8 @@ order by table_name, grantee;
 
 | 場所 | 設定 |
 |---|---|
-| Authentication → **Sign In / Providers** → Email | 有効にし、**Confirm email** をオンにして保存（要件：確認が終わるまで使えない） |
-| Authentication → **URL Configuration** | Site URL を `http://localhost:3000` にする。Redirect URLs で **Add URL** を押し、`http://localhost:3000/auth/callback` を追加して保存 |
+| Authentication → **Sign In / Providers** → Email | 有効にし、**Confirm email をオフ**にして保存（D-029。登録するとすぐに使える） |
+| Authentication → **URL Configuration** | Site URL を `http://localhost:3000` にする。Redirect URLs（`http://localhost:3000/auth/callback`）は、メールのリンクを使う機能（パスワード再設定など）を足すときに追加する |
 
 公開するときは、公開先のURLも同じように追加する。
 
@@ -175,10 +175,10 @@ curl "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/settings" -H "apikey: $NEXT_PUBLIC_SUPAB
 
 | 結果 | 意味 |
 |---|---|
-| JSON に `"email":true` と `"mailer_autoconfirm":false` がある | 成功。メールでのログインが有効で、Confirm email もオン |
+| JSON に `"email":true` と `"mailer_autoconfirm":true` がある | 成功。メールでのログインが有効で、Confirm email はオフ（D-029） |
 | `Invalid API key` | 鍵の写し間違い |
 | `Could not resolve host` | URL の写し間違い |
-| `"mailer_autoconfirm":true` | Confirm email がオフ。手順6を見直す |
+| `"mailer_autoconfirm":false` | Confirm email がオンのまま。手順6を見直す |
 
 アプリからの確認は、段階2でログインの振り分け（proxy.ts）を作ったあとに行う。http://localhost:3000 を開いて、ログイン前の入口（`/welcome`）に移動すれば成功。
 

@@ -4,6 +4,7 @@ export type TextFieldProps = ComponentProps<"input"> & {
   label: string;
   icon?: ReactNode;
   action?: ReactNode;
+  hint?: string;
   error?: string;
 };
 
@@ -11,6 +12,7 @@ export function TextField({
   label,
   icon,
   action,
+  hint,
   error,
   id,
   className = "",
@@ -19,7 +21,9 @@ export function TextField({
   // ラベル・入力欄・エラーの説明を結びつけるための ID
   const generatedId = useId();
   const inputId = id ?? generatedId;
-  const errorId = `${inputId}-error`;
+  const messageId = `${inputId}-message`;
+  // エラーがあればエラーを、無ければ補足の説明を、入力欄の下に出す
+  const message = error ?? hint;
 
   return (
     <div className={className}>
@@ -38,16 +42,19 @@ export function TextField({
         <input
           id={inputId}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : undefined}
+          aria-describedby={message ? messageId : undefined}
           className="h-full min-w-0 flex-1 bg-transparent text-body-lg outline-none placeholder:text-muted"
           {...props}
         />
         {action}
       </div>
 
-      {error && (
-        <p id={errorId} className="mt-2 text-caption text-accent">
-          {error}
+      {message && (
+        <p
+          id={messageId}
+          className={`mt-2 text-caption ${error ? "text-accent" : "text-muted"}`}
+        >
+          {message}
         </p>
       )}
     </div>
