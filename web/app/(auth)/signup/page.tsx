@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function SignupPage() {
   return (
     <div className="mx-auto max-w-160">
-      <AppHeader title="新規登録" backHref="/welcom" />
+      <AppHeader title="新規登録" backHref="/welcome" />
       <main className="flex flex-col gap-6 px-5 pt-4 pb-8">
         <p className="text-body text-muted">
           メールアドレスとパスワードを入力して、アカウントを作成してください。
